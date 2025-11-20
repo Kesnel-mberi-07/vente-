@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation</title>
+    <link rel="stylesheet" href="reservation.css">
+</head>
+<body>
+     <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">AutoServices</div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="location.html">Location</a></li>
+                <li><a href="lavage.html">Lavage</a></li>
+                <li><a href="Vente des voiture.html">Vente de Voitures</a></li>
+                <li><a href="conctact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+<div class="window">
+    <div class="top-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+    </div>
+
+    <div class="reservation-box">
+
+        <h2>Réservation</h2>
+
+        <div class="input-field">
+            <input type="text" placeholder="Nom complet" id="nom">
+        </div>
+
+        <div class="input-field">
+            <input type="tel" placeholder="Téléphone" id="phone">
+        </div>
+
+        <div class="input-field">
+            <input type="date" id="date">
+        </div>
+
+        <div class="input-field">
+            <select id="vehicule">
+                <option disabled selected>Choisir un véhicule</option>
+                <option>Véhicule 1</option>
+                <option>Véhicule 2</option>
+                <option>Véhicule 3</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="sendWhatsapp()">Réserver via WhatsApp</button>
+
+        <p class="info-text">Notre équipe vous répondra immédiatement.</p>
+
+    </div>
+</div>
+
+<script>
+function sendWhatsapp() {
+    let nom = document.getElementById("nom").value;
+    let phone = document.getElementById("phone").value;
+    let date = document.getElementById("date").value;
+    let vehicule = document.getElementById("vehicule").value;
+
+    let message = 
+        "📌 *NOUVELLE RÉSERVATION* %0A%0A" +
+        "👤 Nom : " + nom + "%0A" +
+        "📞 Téléphone : " + phone + "%0A" +
+        "📅 Date : " + date + "%0A" +
+        "🚗 Véhicule : " + vehicule;
+
+    let whatsappURL = "https://wa.me/242065690111?text= BONJOUR " + message;
+
+    window.location.href = whatsappURL;
+}
+</script>
+
+</body>
+</html>
